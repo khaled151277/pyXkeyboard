@@ -1,0 +1,32 @@
+# Byte-compiled / optimized files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Packaging & Build artifacts
+dist/
+build/
+*.egg-info/
+*.deb
+
+# Debian build artifacts (if building deb packages)
+debian/.debhelper/
+debian/files
+debian/*.debhelper.log
+debian/*.substvars
+debian/tmp/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Editor and IDE files
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS generated
+.DS_Store
+Thumbs.db

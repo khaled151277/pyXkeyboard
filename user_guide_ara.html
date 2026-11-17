@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python XKeyboard - دليل المستخدم</title>
+    <style>
+        /* --- متغيرات المظهر الفاتح الافتراضي --- */
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #333333;
+            --heading-color: #111111;
+            --link-color: #0066cc;
+            --border-color: #eeeeee;
+            --border-color-strong: #cccccc;
+            --code-bg: #f4f4f4;
+            --code-text: #333333;
+            --code-border: #dddddd;
+            --note-border: #cccccc;
+            --subtle-text: #555555;
+        }
+
+        /* --- تجاوزات المظهر الداكن --- */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #2b2b2b;
+                --text-color: #cccccc;
+                --heading-color: #eeeeee;
+                --link-color: #80bfff;
+                --border-color: #444444;
+                --border-color-strong: #666666;
+                --code-bg: #3c3c3c;
+                --code-text: #cccccc;
+                --code-border: #555555;
+                --note-border: #555555;
+                --subtle-text: #aaaaaa;
+            }
+        }
+
+        body {
+            font-family: sans-serif;
+            line-height: 1.7; /* Adjusted for Arabic */
+            margin: 20px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+        h1, h2, h3 {
+            color: var(--heading-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+            margin-top: 25px;
+        }
+        h1 {
+            text-align: center;
+            border-bottom: 2px solid var(--border-color-strong);
+            margin-top: 0;
+        }
+        a {
+            color: var(--link-color);
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        code {
+            background-color: var(--code-bg);
+            color: var(--code-text);
+            padding: 2px 5px;
+            border: 1px solid var(--code-border);
+            border-radius: 3px;
+            font-family: monospace;
+            font-size: 0.95em;
+            direction: ltr; /* Ensure code blocks remain LTR */
+            display: inline-block; /* Prevent breaking */
+        }
+        strong {
+            font-weight: bold;
+            color: var(--heading-color);
+        }
+        ul, ol {
+            margin-bottom: 15px;
+            padding-right: 25px; /* Padding for RTL */
+            padding-left: 0;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .note {
+            border: 1px solid var(--note-border);
+            padding: 15px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            background-color: var(--code-bg); /* Subtle background for notes */
+        }
+        .note h2 {
+            margin-top: 0;
+            border-bottom: 1px dashed var(--note-border);
+        }
+        p {
+             margin-bottom: 15px;
+        }
+        /* Section for About info */
+        .about-section {
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Python XKeyboard - دليل المستخدم (إصدار 1.1.2)</h1>
+
+    <p>مرحبًا بك في Python XKeyboard! هذه لوحة مفاتيح افتراضية بسيطة تظهر على الشاشة لمساعدتك في الكتابة والتبديل بين تخطيطات لوحة المفاتيح (مثل الإنجليزية والعربية) بسهولة، مع العديد من خيارات التخصيص.</p>
+
+    <h2>الميزات الرئيسية:</h2>
+    <ul>
+        <li><strong>الكتابة على الشاشة:</strong> انقر على المفاتيح في لوحة المفاتيح الافتراضية للكتابة في تطبيقات أخرى (يتطلب ميزة XTEST، تعمل عادةً على أنظمة X11/Xorg).</li>
+        <li><strong>تبديل لغة النظام:</strong> قم بتبديل تخطيط لوحة مفاتيح النظام بسرعة عبر أزرار <code>Lang</code> أو قائمة علبة النظام (يستخدم <code>xkb-switch</code> إن وجد، وإلا <code>setxkbmap</code>). تعرض أزرار <code>Lang</code> الثلاثة التخطيط الحالي، التالي، والذي يليه في الدورة.</li>
+        <li><strong>عرض التخطيط المرئي:</strong> يتم تحديث لوحة المفاتيح الافتراضية تلقائيًا لإظهار الأحرف الخاصة بالتخطيط النشط في النظام (تحميل الأحرف من ملفات التخطيط المقابلة مثل `layouts/us.json`, `layouts/ar.json`).
+            <ul>
+                <li>راجع <a href="CH_MAP_JSON_ara.html">تنسيق ملف التخطيط المخصص (العربية)</a> أو <a href="CH_MAP_JSON_eng.html">Custom Layout File Format (English)</a> لمزيد من التفاصيل.</li>
+            </ul>
+        </li>
+        <li><strong>مفاتيح التعديل:</strong> استخدم مفاتيح <code>Shift</code> (شيفت), <code>Ctrl</code> (كنترول), <code>Alt</code> (آلت) و <code>Caps Lock</code> (قفل الإدخال بالأحرف الكبيرة). يتم تحرير Shift/Ctrl/Alt تلقائيًا بعد ضغطة المفتاح القابل للكتابة التالي.</li>
+        <li><strong>شيفت بالنقر الأيمن:</strong> انقر بزر الماوس الأيمن على مفتاح حرف لمحاكاة الضغط على Shift + ذلك المفتاح.</li>
+        <li><strong>قابلة للتحريك والتغيير الحجم:</strong> انقر واسحب منطقة خلفية لوحة المفاتيح **بزر الماوس الأيسر** لتحريكها. إذا كانت بدون إطار، اسحب الحواف لتغيير الحجم.</li>
+        <li><strong>البقاء في المقدمة دائمًا:</strong> خيار لإبقاء النافذة مرئية فوق النوافذ الأخرى (الافتراضي: مفعل).</li>
+        <li><strong>التكامل مع شريط النظام:</strong> تصغير إلى شريط النظام، تحديد التخطيط، إظهار/إنهاء التطبيق من قائمة الشريط (تستخدم أيقونة لوحة مفاتيح).</li>
+        <li><strong>تكرار تلقائي للمفاتيح:</strong> تمكين/تعطيل تكرار المفتاح عند الضغط المطول (يشمل مفاتيح الأسهم، الحذف، المسافة، الجدولة، الإدخال، الحروف، الأرقام، الرموز) وضبط التأخير الأولي والفاصل الزمني للتكرار.</li>
+        <li><strong>مظهر قابل للتخصيص:</strong>
+            <ul>
+                <li>ضبط عائلة الخط وحجمه (الافتراضي: Noto Naskh Arabic 10pt).</li>
+                <li>تغيير لون نص الأزرار (يُطبق حتى مع ألوان النظام، عدا زر التبرع).</li>
+                <li>خيار استخدام **ألوان سمة النظام** لخلفيات النافذة والأزرار (الافتراضي: مفعل). عند التمكين، يتم تجاهل إعدادات لون الخلفية المخصص ونمط الزر.</li>
+                <li>في حالة عدم استخدام ألوان النظام:
+                    <ul>
+                        <li>تعيين لون خلفية مخصص للنافذة.</li>
+                        <li>تعيين لون خلفية مخصص للأزرار (يؤثر بشكل أساسي على النمط "Flat").</li>
+                        <li>اختيار نمط الأزرار (Default, Flat, Gradient).</li>
+                    </ul>
+                </li>
+                <li>ضبط **شفافية** خلفية النافذة (تعمل مع النوافذ ذات الإطار وبدونه، يتطلب دعم compositor، الافتراضي: 0.9).</li>
+            </ul>
+        </li>
+        <li><strong>سلوك قابل للتهيئة:</strong>
+            <ul>
+                <li>**نافذة بدون إطار:** خيار لإزالة شريط عنوان النافذة وحدودها (الافتراضي: مفعل).</li>
+                <li>تذكر موضع النافذة وحجمها.</li>
+                <li>اختياريًا، تصغير/إخفاء النافذة بالنقر الأوسط على خلفيتها.</li>
+                <li><strong>الظهور التلقائي عند تحرير نص:</strong> إظهار لوحة المفاتيح تلقائيًا عند انتقال التركيز إلى حقل نصي قابل للتحرير (يتطلب خدمات إمكانية الوصول AT-SPI).</li>
+                <li>**الظهور في جميع مساحات العمل (Sticky):** _[خيار موجود ولكن غير فعال حاليًا]_</li>
+            </ul>
+        </li>
+    </ul>
+
+    <h2>كيفية الاستخدام:</h2>
+    <ol>
+        <li>
+            <strong>بدء التشغيل:</strong> قم بتشغيل "PyXKeyboard" من قائمة التطبيقات أو اكتب <code>pyxkeyboard</code> في الطرفية.
+        </li>
+        <li>
+            <strong>الكتابة:</strong> افتح التطبيق الهدف (مثل محرر النصوص)، ثم انقر على المفاتيح في لوحة المفاتيح الافتراضية.
+        </li>
+        <li>
+            <strong>استخدام مفاتيح التعديل:</strong>
+            <ul>
+                <li>انقر على <code>Shift</code> أو <code>Ctrl</code> أو <code>Alt</code> مرة واحدة لتفعيله للضغطة التالية للمفتاح القابل للكتابة.</li>
+                <li>انقر على <code>Caps Lock</code> لتبديل حالته.</li>
+                <li>انقر بزر الماوس الأيمن على حرف لمحاكاة Shift + الحرف.</li>
+            </ul>
+        </li>
+         <li>
+            <strong>استخدام مفاتيح الأسهم والتكرار:</strong> انقر على مفاتيح الأسهم أو المفاتيح الأخرى القابلة للتكرار. الضغط المطول يفعل التكرار إذا كان مُمكّنًا في الإعدادات.
+        </li>
+        <li>
+            <strong>تبديل اللغات (التخطيطات):</strong>
+            <ul>
+                <li><strong>أزرار <code>Lang</code>:</strong> للتبديل الدوري بين التخطيطات المكونة في النظام (تعرض التخطيط الحالي، التالي، والذي يليه).</li>
+                <li><strong>شريط النظام:</strong> انقر بزر الماوس الأيمن على أيقونة لوحة المفاتيح -> "Select Layout" لاختيار تخطيط معين.</li>
+            </ul>
+            سيتم تحديث عرض لوحة المفاتيح بناءً على ملفات التخطيط (مثل `ar.json`) الموجودة في مجلد `layouts`.
+        </li>
+        <li>
+            <strong>التحريك وتغيير الحجم:</strong> انقر **بزر الماوس الأيسر** على خلفية لوحة المفاتيح واسحب للتحريك. إذا كانت النافذة بدون إطار، اسحب الحواف لتغيير الحجم.
+        </li>
+        <li>
+            <strong>التصغير / الإخفاء:</strong> استخدم زر الإغلاق القياسي (إذا كان بإطار)، أو الزر المخصص `_` (إذا كان بدون إطار)، أو النقر الأوسط على الخلفية (إذا كان مفعلًا).
+        </li>
+        <li>
+            <strong>الإظهار من شريط النظام:</strong> انقر بزر الماوس الأيسر على أيقونة لوحة المفاتيح، أو استخدم قائمة النقر بزر الماوس الأيمن.
+        </li>
+        <li>
+            <strong>الإعدادات (زر <code>Set</code>):</strong>
+            <ul>
+                <li>**عام:** تذكر الهندسة، البقاء في المقدمة، إخفاء بالنقر الأوسط، إظهار تلقائي، نافذة بدون إطار.</li>
+                <li>**المظهر:** الخط، لون نص الأزرار، استخدام ألوان السمة (يتجاوز الألوان/النمط المخصص أدناه)، لون خلفية النافذة/الأزرار المخصص، شفافية الخلفية، نمط الأزرار المخصص (معطل عند استخدام ألوان السمة).</li>
+                 <li>**الكتابة:** تمكين/تعطيل التكرار التلقائي، ضبط التأخير والفاصل الزمني.</li>
+                 <li>**المساعدة:** عرض أدلة المساعدة (بما في ذلك تنسيق ملف التخطيط المخصص).</li>
+            </ul>
+        </li>
+        <li>
+            <strong>الخروج:</strong> استخدم زر <code>X</code> المخصص (إذا كان بدون إطار)، أو قائمة شريط النظام، أو زر الإغلاق القياسي (إذا كان بإطار وبدون شريط نظام).
+        </li>
+    </ol>
+
+    <div class="note">
+        <h2>ملاحظات استكشاف الأخطاء وإصلاحها:</h2>
+        <ul>
+            <li><strong>الكتابة لا تعمل أو تُظهر حروفًا خاطئة:</strong> تحقق من حالة XTEST في "About". تأكد من تثبيت `python-xlib` وأنك على X11. الحروف الخاطئة غالبًا تعني أن تخطيط النظام النشط لا يتطابق مع توقع لوحة المفاتيح المرئية (مثل أن يكون النظام AZERTY ولوحة المفاتيح تعرض QWERTY).</li>
+            <li><strong>عدم عرض الأحرف الصحيحة للغة الحالية على الأزرار:</strong> تأكد من وجود ملف تخطيط JSON بالاسم الصحيح (مطابق لرمز اللغة في النظام، مثل `ar.json` أو `ara.json`) داخل مجلد `layouts` في مسار تثبيت البرنامج (`/usr/lib/python*/site-packages/pyxkeyboard/layouts/`). راجع وثائق تنسيق ملف التخطيط المخصص من علامة تبويب المساعدة في الإعدادات.</li>
+            <li><strong>تبديل اللغة لا يعمل:</strong> تحقق من حالة XKB في "About". تأكد من تثبيت `xkb-switch` أو `setxkbmap`. يجب أن تكون هناك عدة تخطيطات مضافة في إعدادات النظام.</li>
+            <li><strong>أيقونة شريط النظام مفقودة:</strong> بعض أسطح المكتب قد لا تدعم شريط النظام أو تحتاج لتهيئة.</li>
+            <li><strong>الإخفاء بالنقر الأوسط لا يعمل:</strong> تأكد من تفعيل الخيار في الإعدادات -> عام.</li>
+            <li><strong>الظهور التلقائي لا يعمل:</strong> تأكد من تفعيل الخيار ومن تثبيت الاعتماديات (`python3-gi`, `gir1.2-atspi-2.0`) **وتشغيل خدمات إمكانية الوصول (AT-SPI Bus)** في إعدادات سطح المكتب (قد يتطلب إعادة تسجيل الدخول). تحقق من حالة AT-SPI في "About".</li>
+            <li><strong>النافذة لا تبقى في المقدمة:</strong> تأكد من تفعيل خيار "Always on Top". يعتمد على مدير النوافذ.</li>
+            <li><strong>خيار "Sticky" لا يعمل:</strong> هذه الميزة غير مفعلة حاليًا.</li>
+            <li>**مشاكل في المظهر (شفافية/ألوان):** الشفافية قد تختلف. عند استخدام ألوان السمة، تأكد من أن "لون نص الأزرار" المختار يظهر بوضوح. عند استخدام الألوان المخصصة، "لون خلفية الأزرار" يؤثر بشكل أساسي على النمط "Flat".</li>
+            <li>**أيقونة التطبيق عامة:** بعد تثبيت حزمة DEB/RPM، نفذ <code>sudo gtk-update-icon-cache /usr/share/icons/hicolor/ && sudo update-desktop-database</code> ثم أعد تسجيل الدخول.</li>
+            <li>**الإعدادات لا تحفظ/تُحمل:** تأكد من وجود المجلد <code>~/.pyxkeyboard</code> وأن لديك صلاحيات الكتابة فيه. يمكنك حذف ملف <code>settings.json</code> بداخله لإعادة التعيين للافتراضيات.</li>
+        </ul>
+    </div>
+
+    <!-- About Section -->
+    <div class="about-section">
+        <h2>حول Python XKeyboard</h2>
+        <p>الإصدار: 1.1.2</p>
+        <p>تم التطوير بواسطة: خالد عبد الحميد<br>
+        للتواصل: <a href="mailto:khaled1512@gmail.com">khaled1512@gmail.com</a></p>
+        <p><strong>الترخيص:</strong> GPLv3</p>
+        <p><strong>إخلاء مسؤولية:</strong> البرنامج مقدم "كما هو". استخدمه على مسؤوليتك.</p>
+        <p>لدعم التطوير عبر باي بال: <a href="https://paypal.me/kh1512">paypal.me/kh1512</a><br>
+        (للنسخ: <code>paypal.me/kh1512</code>)</p>
+        <p>شكرًا لك!</p>
+    </div>
+    <!-- End About Section -->
+
+    <p style="text-align:center; margin-top: 30px; font-size: 0.9em; color: var(--subtle-text);">
+        استمتع باستخدام Python XKeyboard!
+    </p>
+
+</body>
+</html>

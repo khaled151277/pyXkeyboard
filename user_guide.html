@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python XKeyboard - User Guide</title>
+    <style>
+        /* --- Default Light Theme Variables --- */
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #333333;
+            --heading-color: #111111;
+            --link-color: #0066cc;
+            --border-color: #eeeeee;
+            --border-color-strong: #cccccc;
+            --code-bg: #f4f4f4;
+            --code-text: #333333;
+            --code-border: #dddddd;
+            --note-border: #cccccc;
+            --subtle-text: #555555;
+        }
+
+        /* --- Dark Theme Overrides --- */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #2b2b2b;
+                --text-color: #cccccc;
+                --heading-color: #eeeeee;
+                --link-color: #80bfff;
+                --border-color: #444444;
+                --border-color-strong: #666666;
+                --code-bg: #3c3c3c;
+                --code-text: #cccccc;
+                --code-border: #555555;
+                --note-border: #555555;
+                --subtle-text: #aaaaaa;
+            }
+        }
+
+        body {
+            font-family: sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+        h1, h2, h3 {
+            color: var(--heading-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+            margin-top: 25px;
+        }
+        h1 {
+            text-align: center;
+            border-bottom: 2px solid var(--border-color-strong);
+            margin-top: 0;
+        }
+        a {
+            color: var(--link-color);
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        code {
+            background-color: var(--code-bg);
+            color: var(--code-text);
+            padding: 2px 5px;
+            border: 1px solid var(--code-border);
+            border-radius: 3px;
+            font-family: monospace;
+            font-size: 0.95em;
+        }
+        strong {
+            font-weight: bold;
+            color: var(--heading-color);
+        }
+        ul, ol {
+            margin-bottom: 15px;
+            padding-left: 25px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .note {
+            border: 1px solid var(--note-border);
+            padding: 15px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            background-color: var(--code-bg); /* Subtle background for notes */
+        }
+        .note h2 {
+            margin-top: 0;
+            border-bottom: 1px dashed var(--note-border);
+        }
+        p {
+             margin-bottom: 15px;
+        }
+        /* Section for About info */
+        .about-section {
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Python XKeyboard - User Guide (v1.1.2)</h1>
+
+    <p>Welcome to Python XKeyboard! This is a simple, customizable on-screen virtual keyboard for Linux systems (primarily X11/Xorg). It helps you type, switch between keyboard layouts (e.g., English, Arabic) easily, and simulate key presses, with several customization options.</p>
+
+    <h2>Key Features</h2>
+    <ul>
+        <li><strong>On-Screen Typing:</strong> Click keys to simulate input into other applications (using XTEST).</li>
+        <li><strong>System Layout Switching:</strong> Easily switch between configured system keyboard layouts using the <code>Lang</code> buttons or the system tray menu (uses <code>xkb-switch</code> if available, otherwise `setxkbmap`). The three <code>Lang</code> buttons display the current, next, and next+1 layouts in the cycle.</li>
+        <li><strong>Visual Layout Display:</strong> Keyboard display automatically reflects the currently active system layout. Character mappings are loaded from corresponding JSON files (e.g., `layouts/us.json`, `layouts/ar.json`).
+            <ul>
+                <li>See <a href="CH_MAP_JSON_eng.html">Custom Layout File Format (English)</a> or <a href="CH_MAP_JSON_ara.html">تنسيق ملف التخطيط المخصص (العربية)</a> for details.</li>
+            </ul>
+        </li>
+        <li><strong>Modifier Keys:</strong> Functional `Shift`, `Ctrl`, `Alt`, and `Caps Lock` keys. Shift, Ctrl, and Alt act as "sticky keys" for the next typable key press.</li>
+        <li><strong>Right-Click Shift:</strong> Right-click character keys to simulate `Shift + Key`.</li>
+        <li><strong>Movable & Resizable:</strong> Drag the window background using the **left mouse button** to reposition. If frameless, drag edges to resize.</li>
+        <li><strong>Always on Top:</strong> Option to keep the keyboard window visible above other application windows (Default: On).</li>
+        <li><strong>System Tray Integration:</strong> Minimize to tray, select layout, show keyboard, and quit from the tray menu (uses a keyboard icon).</li>
+        <li><strong>Key Auto-Repeat:</strong> Enable/disable key repeat on long press (includes arrow keys, backspace, delete, space, tab, enter, letters, numbers, symbols) and configure initial delay and repeat interval.</li>
+        <li><strong>Customizable Appearance:</strong>
+            <ul>
+                <li>Adjust font family and size (Default: Noto Naskh Arabic 10pt).</li>
+                <li>Set button text color (applied even when using system colors, except for Donate button).</li>
+                <li>Optionally use **system theme colors** for window and button backgrounds (Default: On). If enabled, custom background color and button style settings are ignored.</li>
+                <li>If *not* using system colors:
+                    <ul>
+                        <li>Set custom window background color.</li>
+                        <li>Set custom button background color (mainly affects "Flat" style).</li>
+                        <li>Choose button style (Default, Flat, Gradient).</li>
+                    </ul>
+                </li>
+                <li>Set window background **opacity** (works for both framed and frameless windows, compositor support required, Default: 0.9).</li>
+            </ul>
+        </li>
+        <li><strong>Configurable Behavior:</strong>
+            <ul>
+                <li>**Frameless Window:** Option to remove the window title bar and borders (Default: On).</li>
+                <li>Remember window position and size.</li>
+                <li>Optional middle-click on background to hide to tray.</li>
+                <li>**Auto-show when editing text:** Automatically shows the keyboard when focus enters an editable text field (requires AT-SPI accessibility services).</li>
+                <li>**Show on all workspaces (Sticky):** _[Option available but Not Currently Functional]_</li>
+            </ul>
+        </li>
+    </ul>
+
+    <h2>How to Use</h2>
+    <ol>
+        <li>
+            <strong>Starting:</strong> Launch "PyXKeyboard" from your application menu or run <code>pyxkeyboard</code> in the terminal.
+        </li>
+        <li>
+            <strong>Typing:</strong> Open your target application, then click keys on the virtual keyboard.
+        </li>
+        <li>
+            <strong>Modifiers:</strong> Click <code>Shift</code>, <code>Ctrl</code>, or <code>Alt</code> once to activate for the next typable key press. Click <code>Caps Lock</code> to toggle system Caps Lock. Right-click character keys for Shift+Key.
+        </li>
+         <li>
+            <strong>Arrow Keys & Repeat:</strong> Click arrow keys or other repeatable keys. Long-press triggers auto-repeat if enabled in Settings.
+        </li>
+        <li>
+            <strong>Switching Layouts:</strong> Use the <code>Lang</code> buttons (which show current, next, next+1 layouts) to cycle or right-click the tray icon to select a specific layout. The keyboard display will update based on layout files.
+        </li>
+        <li>
+            <strong>Moving & Resizing:</strong> Left-click and drag the background area to move. If frameless, drag the window edges to resize.
+        </li>
+        <li>
+            <strong>Minimizing / Hiding:</strong> Use window controls (if framed), the custom `_` button (if frameless), or middle-click the background (if enabled).
+        </li>
+        <li>
+            <strong>Showing from Tray:</strong> Left-click the tray icon or use the right-click menu.
+        </li>
+        <li>
+            <strong>Settings (<code>Set</code> button):</strong>
+            <ul>
+                <li>**General:** Remember Geometry, Always on Top, Middle-click Hide, Auto-Show, Frameless Window.</li>
+                <li>**Appearance:** Font, Button Text Color, Use System Theme Colors (overrides custom backgrounds/style), Custom Window/Button Background Colors, Background Opacity, Custom Button Style (disabled if using system colors).</li>
+                 <li>**Typing:** Auto-Repeat options.</li>
+                 <li>**Help:** View help guides (including custom layout format).</li>
+            </ul>
+        </li>
+        <li>
+            <strong>Quitting:</strong> Use the custom `X` button (if frameless), the tray menu, or the standard window close button (if framed and no tray).
+        </li>
+    </ol>
+
+    <div class="note">
+        <h2>Troubleshooting Notes:</h2>
+        <ul>
+            <li><strong>Typing doesn't work / wrong characters typed:</strong> Check XTEST status in "About". Ensure `python-xlib` is installed and you are on X11/Xorg. Wrong characters often mean the *system's* active keyboard layout doesn't match the keyboard's visual expectation (e.g., system is AZERTY, keyboard shows QWERTY). Ensure system layout matches visually supported ones (like `us`, `ar`, etc.) or add/edit corresponding JSON files in the `layouts` directory.</li>
+             <li><strong>Correct language characters not displayed on keys:</strong> Make sure a layout file corresponding to your system's layout code (e.g., `ara.json` for `ara`, `fr.json` for `fr`) exists in the `layouts` subdirectory within the application's installation path (`/usr/lib/python*/site-packages/pyxkeyboard/layouts/`). Check startup logs for loading errors. Refer to the custom layout format documentation accessible via the Help tab in Settings.</li>
+            <li><strong>Language switching doesn't work:</strong> Check XKB status in "About". Ensure `xkb-switch` (preferred) or `setxkbmap` (fallback) is installed. Multiple layouts must be configured in your OS settings.</li>
+            <li><strong>Tray icon missing:</strong> System tray support might be missing or need configuration on some desktops.</li>
+            <li><strong>Middle-click hide doesn't work:</strong> Ensure option is checked in Settings -> General.</li>
+            <li><strong>Auto-Show doesn't work:</strong> Ensure option is checked. Verify AT-SPI dependencies (`python3-gi`, `gir1.2-atspi-2.0`) are installed and **Accessibility Services (AT-SPI Bus) are running**. Check AT-SPI status in "About". Less reliable on Wayland.</li>
+            <li><strong>Window doesn't stay on top:</strong> Ensure "Always on Top" is checked in Settings. Feature depends on Window Manager support.</li>
+            <li><strong>"Sticky" option doesn't work:</strong> This feature is currently not functional.</li>
+             <li><strong>Appearance issues (Transparency/Colors):</strong> Background opacity might look different or have artifacts depending on your Window Manager and compositor. If "Use system theme colors" is checked, ensure your chosen "Button Text Color" has good contrast with your theme.</li>
+             <li>**Application icon is generic:** After installing the DEB/RPM package, run `sudo gtk-update-icon-cache /usr/share/icons/hicolor/ && sudo update-desktop-database` and then log out and log back in.</li>
+            <li>**Settings not saved/loaded correctly:** Ensure the directory `~/.pyxkeyboard` exists and your user has write permissions. Delete the `settings.json` file inside it to reset to defaults if needed.</li>
+        </ul>
+    </div>
+
+    <!-- About Section -->
+    <div class="about-section">
+        <h2>About Python XKeyboard</h2>
+        <p>Version: 1.1.2</p>
+        <p>Developed by: Khaled Abdelhamid<br>
+        Contact: <a href="mailto:khaled1512@gmail.com">khaled1512@gmail.com</a></p>
+        <p><strong>License:</strong> GPLv3</p>
+        <p><strong>Disclaimer:</strong> Provided 'as is'. Use at your own risk.</p>
+        <p>Support development via PayPal: <a href="https://paypal.me/kh1512">paypal.me/kh1512</a><br>
+        (Copy: <code>paypal.me/kh1512</code>)</p>
+        <p>Thank you!</p>
+    </div>
+    <!-- End About Section -->
+
+    <p style="text-align:center; margin-top: 30px; font-size: 0.9em; color: var(--subtle-text);">
+        Enjoy using Python XKeyboard!
+    </p>
+
+</body>
+</html>
