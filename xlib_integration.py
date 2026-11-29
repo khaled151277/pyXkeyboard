@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # File: xlib_integration.py
-# PyXKeyboard v1.1.2 - A simple, customizable on-screen virtual keyboard.
+# PyXKeyboard v1.1.3 - A simple, customizable on-screen virtual keyboard.
 # Features include X11 key simulation (XTEST), system layout switching (XKB),
 # visual layout updates, configurable appearance (fonts, colors, opacity, styles),
 # auto-repeat, system tray integration, and optional AT-SPI based auto-show.
@@ -38,7 +38,7 @@ class Xlib_Dummy:
     class XK: # Mimics Xlib.XK for KeySym constants
         XK_Shift_L, XK_Control_L, XK_Alt_L, XK_Caps_Lock = 1, 2, 3, 4
         XK_Escape, XK_Tab, XK_Return, XK_BackSpace = 5, 6, 7, 8
-        XK_Shift_R, XK_Control_R, XK_Alt_R, XK_Super_L, XK_Menu = 9, 10, 11, 12, 13
+        XK_Shift_R, XK_Control_R, XK_Alt_R, XK_Super_L, XK_Super_R, XK_Menu = 9, 10, 11, 12, 61, 13
         XK_space, XK_Print, XK_Scroll_Lock, XK_Pause = 14, 15, 16, 17
         XK_Insert, XK_Home, XK_Page_Up, XK_Delete, XK_End, XK_Page_Down = 18, 19, 20, 21, 22, 23
         XK_Up, XK_Left, XK_Down, XK_Right = 24, 25, 26, 27

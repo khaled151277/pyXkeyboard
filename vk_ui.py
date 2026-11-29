@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # file: vk_ui.py
-# PyXKeyboard v1.1.2 - UI Setup and Styling for VirtualKeyboard
+# PyXKeyboard v1.1.3 - UI Setup and Styling for VirtualKeyboard
 # Developed by Khaled Abdelhamid (khaled1512@gmail.com) - Licensed under GPLv3.
 
 import os

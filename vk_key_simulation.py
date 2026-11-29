@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # file: vk_key_simulation.py
-# PyXKeyboard v1.1.2 - Key Simulation Logic for VirtualKeyboard
+# PyXKeyboard v1.1.3 - Key Simulation Logic for VirtualKeyboard
 # Developed by Khaled Abdelhamid (khaled1512@gmail.com) - Licensed under GPLv3.
 
 try:
@@ -233,7 +233,8 @@ def on_typable_key_right_press(vk_instance, key_name):
     original_stylesheet = button.styleSheet() # Save original style for restoring
     if sim_ok and shifted_char_for_display is not None: # Only flash if simulation worked and we have a char to show
         try:
-            button.setText(shifted_char_for_display) # Temporarily set text to shifted char
+            # Escape '&' as '&&' so Qt QPushButton displays a literal '&' instead of treating it as a mnemonic.
+            button.setText(shifted_char_for_display.replace('&', '&&')) # Temporarily set text to shifted char
             flash_style = "background-color: #ADD8E6 !important; color: black !important; font-weight: bold;"
             button.setStyleSheet(original_stylesheet + flash_style) # Append flash style
             # Restore after a delay

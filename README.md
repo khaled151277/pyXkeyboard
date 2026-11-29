@@ -1,4 +1,4 @@
-# pyxkeyboard v1.1.2
+# pyxkeyboard v1.1.3
 
 A simple, customizable OSK on-screen virtual keyboard for Linux systems (primarily X11/Xorg), featuring layout switching, key simulation via XTEST, and optional auto-show functionality using AT-SPI.
 
@@ -135,7 +135,7 @@ python3 -m pyxkeyboard.main
 
 ## About
 
-*   **Version:** 1.1.2
+*   **Version:** 1.1.3
 *   **Developer:** Khaled Abdelhamid
 *   **Contact:** khaled1512@gmail.com
 *   **License:** GPL-3.0

@@ -1,5 +1,18 @@
 # PyXKeyboard Changelog
 
+## Ver: 1.1.3 - (2026-11-29)
+
+### 🐛 Bug Fixes
+
+*   **Fixed `&` Symbol Display on Key `7` (Shift / Right-Click):**
+    *   Resolved an issue where pressing `Shift` (or right-clicking key `7`) did not display the `&` character on the button label because Qt `QPushButton` treats a single `&` as a mnemonic shortcut prefix.
+    *   Escaped `&` as `&&` when setting button text in `vk_layout_handling.py` and `vk_key_simulation.py` so `&` is displayed properly.
+*   **Fixed Right Windows Key (`R Win`) Behavior:**
+    *   Resolved a bug where clicking the Right Windows key (`R Win`) switched the system keyboard language instead of acting as the Right Windows (`Super_R`) key, because `key_definitions.py` mapped `'R Win'` to `0xfe08` (`XK_ISO_Next_Group`).
+    *   Updated `'R Win'` in `key_definitions.py` to use `XK.XK_Super_R` and added `XK_Super_R` to `Xlib_Dummy.XK` in `xlib_integration.py`.
+
+---
+
 ## Ver: 1.1.2 - (2026-11-17)
 
 This release resolves keyboard layout synchronization and character display issues, particularly on Linux distributions using regional Arabic layouts (such as `eg` in MX Linux), and ensures robust compatibility across Python 3.10 and Python 3.13.

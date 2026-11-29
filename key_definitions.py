@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # file:key_definition.py
-# PyXKeyboard v1.1.2 - A simple, customizable on-screen virtual keyboard.
+# PyXKeyboard v1.1.3 - A simple, customizable on-screen virtual keyboard.
 # Features include X11 key simulation (XTEST), system layout switching (XKB),
 # visual layout updates, configurable appearance (fonts, colors, opacity, styles),
 # auto-repeat, system tray integration, and optional AT-SPI based auto-show.
@@ -15,7 +15,7 @@ X11_KEYSYM_MAP = {
     'LShift': XK.XK_Shift_L, 'RShift': XK.XK_Shift_R,
     'L Ctrl': XK.XK_Control_L, 'R Ctrl': XK.XK_Control_R,
     'L Win': XK.XK_Super_L,
-    'R Win': 0xfe08, # XK_Super_R often
+    'R Win': XK.XK_Super_R,
     'L Alt': XK.XK_Alt_L, 'R Alt': XK.XK_Alt_R,
     'App': XK.XK_Menu, 'Enter': XK.XK_Return, 'Backspace': XK.XK_BackSpace,
     'Space': XK.XK_space, 'PrtSc': XK.XK_Print, 'Scroll Lock': XK.XK_Scroll_Lock,

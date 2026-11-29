@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # file:virtual_keyboard_gui.py
-# PyXKeyboard v1.1.2 - A simple, customizable on-screen virtual keyboard.
+# PyXKeyboard v1.1.3 - A simple, customizable on-screen virtual keyboard.
 # Developed by Khaled Abdelhamid (khaled1512@gmail.com) - Licensed under GPLv3.
 # Main VirtualKeyboard class integrating UI, layout, simulation, dialogs, and tray.
 

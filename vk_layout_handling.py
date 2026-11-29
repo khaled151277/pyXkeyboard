@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # file: vk_layout_handling.py
-# PyXKeyboard v1.1.2 - Layout Management for VirtualKeyboard
+# PyXKeyboard v1.1.3 - Layout Management for VirtualKeyboard
 # Developed by Khaled Abdelhamid (khaled1512@gmail.com) - Licensed under GPLv3.
 
 import os
@@ -310,8 +310,10 @@ def update_key_labels_on_layout_change(vk_instance, specific_key_name: Optional[
         elif key_name in ['L Alt', 'R Alt']: toggled = vk_instance.alt_pressed
         elif key_name == 'Caps Lock': toggled = vk_instance.caps_lock_pressed
 
-        if button.text() != new_label:
-            button.setText(new_label)
+        # Escape '&' as '&&' because Qt QPushButton treats a single '&' as a mnemonic shortcut prefix.
+        display_label = new_label.replace('&', '&&')
+        if button.text() != display_label:
+            button.setText(display_label)
 
         if is_modifier_visual_key:
             current_prop = button.property("modifier_on")

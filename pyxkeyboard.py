@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 # file: pyxkeyboard.py (to be installed as /usr/bin/pyxkeyboard)
-# PyXKeyboard v1.1.2 - Launcher Script
+# PyXKeyboard v1.1.3 - Launcher Script
 # This script ensures the package is in the Python path and runs the main function.
 # Developed by Khaled Abdelhamid (khaled1512@gmail.com) - Licensed under GPLv3.
 
