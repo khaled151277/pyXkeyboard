@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # file: vk_tray_utils.py
-# PyXKeyboard v1.1.3 - System Tray Utilities for VirtualKeyboard
+# PyXKeyboard v1.1.4 - System Tray Utilities for VirtualKeyboard
 # Developed by Khaled Abdelhamid (khaled1512@gmail.com) - Licensed under GPLv3.
 
 try:

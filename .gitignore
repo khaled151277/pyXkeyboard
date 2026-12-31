@@ -8,6 +8,9 @@ dist/
 build/
 *.egg-info/
 *.deb
+*.rpm
+*.pkg.tar.zst
+*.apk
 
 # Debian build artifacts (if building deb packages)
 debian/.debhelper/

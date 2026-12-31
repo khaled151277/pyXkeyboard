@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # file: vk_key_simulation.py
-# PyXKeyboard v1.1.3 - Key Simulation Logic for VirtualKeyboard
+# PyXKeyboard v1.1.4 - Key Simulation Logic for VirtualKeyboard
 # Developed by Khaled Abdelhamid (khaled1512@gmail.com) - Licensed under GPLv3.
 
 try:
@@ -41,7 +41,11 @@ def on_modifier_key_press(vk_instance, key_name):
         # Simulate Caps Lock toggle at XTEST level
         sim_success = _send_xtest_key_event(vk_instance, key_name, False, is_caps_toggle=True)
         if sim_success:
-            vk_instance.caps_lock_pressed = not vk_instance.caps_lock_pressed
+            caps_state = xlib_int.get_caps_lock_state()
+            if caps_state is not None:
+                vk_instance.caps_lock_pressed = caps_state
+            else:
+                vk_instance.caps_lock_pressed = not vk_instance.caps_lock_pressed
         else:
             QMessageBox.warning(vk_instance, "Caps Lock Error", "Could not toggle system Caps Lock.")
         mod_changed = True

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # File: xlib_integration.py
-# PyXKeyboard v1.1.3 - A simple, customizable on-screen virtual keyboard.
+# PyXKeyboard v1.1.4 - A simple, customizable on-screen virtual keyboard.
 # Features include X11 key simulation (XTEST), system layout switching (XKB),
 # visual layout updates, configurable appearance (fonts, colors, opacity, styles),
 # auto-repeat, system tray integration, and optional AT-SPI based auto-show.
@@ -115,6 +115,20 @@ def get_alt_keycode() -> Optional[int]:
 def get_caps_lock_keycode() -> Optional[int]:
     """ Returns the keycode for Caps Lock, or None. """
     return _caps_lock_keycode
+
+def get_caps_lock_state() -> Optional[bool]:
+    """
+    Queries the X11 server for the current Caps Lock (LockMask) state.
+    Returns True if Caps Lock is ON, False if OFF, or None if Xlib is unavailable.
+    """
+    if _display and not _is_xlib_dummy:
+        try:
+            mask = _display.screen().root.query_pointer().mask
+            return bool(mask & Xlib.X.LockMask)
+        except Exception as e:
+            print(f"WARNING: Error querying Caps Lock state: {e}", file=sys.stderr)
+            return None
+    return None
 
 def initialize_xlib():
     """

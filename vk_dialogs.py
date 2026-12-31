@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # file: vk_dialogs.py
-# PyXKeyboard v1.1.3 - Dialog Management for VirtualKeyboard
+# PyXKeyboard v1.1.4 - Dialog Management for VirtualKeyboard
 # Developed by Khaled Abdelhamid (khaled1512@gmail.com) - Licensed under GPLv3.
 
 import os
@@ -74,7 +74,7 @@ def show_about_message(vk_instance):
             print(f"Badge icon not found at: {badge_icon_path_full}")
 
 
-        version_str = "1.1.3"
+        version_str = "1.1.4"
         ver_file_path = os.path.join(script_dir, "ver.txt")
         if os.path.exists(ver_file_path):
             try:

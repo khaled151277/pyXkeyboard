@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # file:main.py
-# PyXKeyboard v1.1.3 - A simple, customizable on-screen virtual keyboard.
+# PyXKeyboard v1.1.4 - A simple, customizable on-screen virtual keyboard.
 # Developed by Khaled Abdelhamid (khaled1512@gmail.com) - Licensed under GPLv3.
 # Main entry point for the Python XKeyboard application.
 
@@ -37,12 +37,13 @@ except Exception as e:
     traceback.print_exc()
     sys.exit(1)
 
-# اسم فريد للخادم المحلي - يجب أن يكون فريدًا للتطبيق
-APP_GUID = "PyXKeyboard_Khaled1512_AppGuid_v1" # اجعله فريدًا جدًا
+# اسم فريد للخادم المحلي - يتضمن UID لمنع تعارض الصلاحيات بين root/sddm والمستخدم العادي
+APP_GUID = f"PyXKeyboard_Khaled1512_AppGuid_v1_{os.getuid()}"
 
 # --- الدالة الرئيسية التي تحتوي على منطق التطبيق ---
 def main():
-    print("Starting Python XKeyboard Application...")
+    greeter_mode = ("--greeter" in sys.argv) or ("--login" in sys.argv)
+    print(f"Starting Python XKeyboard Application... (greeter_mode={greeter_mode})")
     print(f"Using settings directory: {SETTINGS_DIR}")
 
     if os.environ.get("WAYLAND_DISPLAY"):
@@ -89,7 +90,7 @@ def main():
     keyboard_window = None
     try:
         print("Initializing main window...")
-        keyboard_window = VirtualKeyboard()
+        keyboard_window = VirtualKeyboard(greeter_mode=greeter_mode)
         print("Showing main window...")
         keyboard_window.show()
         print("Main window shown.")

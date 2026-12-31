@@ -1,5 +1,23 @@
 # PyXKeyboard Changelog
 
+## Ver: 1.1.4 - (2026-12-31)
+
+### ✨ Improvements & Fixes
+
+*   **Physical Caps Lock Synchronization:**
+    *   Added X11 `LockMask` state querying (`get_caps_lock_state()`) in `xlib_integration.py`.
+    *   Synchronized the virtual keyboard's `caps_lock_pressed` state, key labels, and `Caps Lock` button highlight at startup and continuously via a polling timer in `virtual_keyboard_gui.py` so pressing Caps Lock on a physical keyboard updates the virtual keyboard just as if pressed on-screen.
+    *   Updated `on_modifier_key_press` in `vk_key_simulation.py` to read back the actual X11 Caps Lock state after toggling.
+*   **Login Screen Support (`--greeter` Mode for SDDM & LightDM):**
+    *   Added `--greeter` / `--login` CLI mode in `main.py` and `virtual_keyboard_gui.py` using `X11BypassWindowManagerHint`, `WindowDoesNotAcceptFocus`, `WindowStaysOnTopHint`, bottom-center positioning, and per-user `QLocalServer` GUID (`os.getuid()`).
+    *   Added helper scripts `scripts/sddm_osk.sh` and `scripts/lightdm_osk.sh` for easy login-screen integration.
+*   **Default Theme, Font & Desktop Entry Improvements:**
+    *   Updated `DEFAULT_SETTINGS` in `settings_manager.py` (`use_system_colors: False`, `button_background_color: "#ffffff"`, `text_color: "#00008b"`, `font_size: 14`) for better legibility on light/greeter themes.
+    *   Updated `.desktop` files to use standard `Categories=Utility;Accessibility;`.
+    *   Updated `README.md`, `user_guide.html`, and `user_guide_ara.html`.
+
+---
+
 ## Ver: 1.1.3 - (2026-11-29)
 
 ### 🐛 Bug Fixes

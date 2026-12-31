@@ -1,0 +1,117 @@
+# nFPM configuration for PyXKeyboard
+# Build all packages with: ./scripts/build_packages.sh
+
+name: "pyxkeyboard"
+arch: "all"
+platform: "linux"
+version: "${VERSION}"
+section: "utils"
+priority: "optional"
+maintainer: "Khaled Abdelhamid <khaled1512@gmail.com>"
+description: "OSK On-screen virtual keyboard with layout switching for X11"
+vendor: "Khaled Abdelhamid"
+homepage: "https://github.com/khaled151277/pyxkeyboard"
+license: "GPL-3.0-only"
+
+overrides:
+  deb:
+    depends:
+      - python3
+      - python3-pyqt6
+      - python3-xlib
+      - x11-xkb-utils
+    recommends:
+      - python3-gi
+      - gir1.2-atspi-2.0
+  rpm:
+    depends:
+      - python3
+      - python3-pyqt6
+      - python3-xlib
+      - setxkbmap
+  archlinux:
+    depends:
+      - python
+      - python-pyqt6
+      - python-xlib
+      - xorg-setxkbmap
+  apk:
+    depends:
+      - python3
+      - py3-qt6
+      - setxkbmap
+
+scripts:
+  postinstall: ./scripts/postinstall.sh
+  preremove: ./scripts/preremove.sh
+
+contents:
+  # Executables
+  - src: ./pyxkeyboard.py
+    dst: /usr/bin/pyxkeyboard
+    file_info:
+      mode: 0755
+  - src: ./xkb-switch
+    dst: /usr/bin/xkb-switch
+    file_info:
+      mode: 0755
+
+  # Desktop entry & Icons
+  - src: ./pyxkeyboard.desktop
+    dst: /usr/share/applications/pyxkeyboard.desktop
+    file_info:
+      mode: 0644
+  - src: ./icons/icon_32.png
+    dst: /usr/share/icons/hicolor/32x32/apps/pyxkeyboard.png
+    file_info:
+      mode: 0644
+  - src: ./icons/icon_64.png
+    dst: /usr/share/icons/hicolor/64x64/apps/pyxkeyboard.png
+    file_info:
+      mode: 0644
+  - src: ./icons/icon_128.png
+    dst: /usr/share/icons/hicolor/128x128/apps/pyxkeyboard.png
+    file_info:
+      mode: 0644
+  - src: ./icons/icon_256.png
+    dst: /usr/share/icons/hicolor/256x256/apps/pyxkeyboard.png
+    file_info:
+      mode: 0644
+
+  # Package files in /usr/lib/python3/dist-packages/pyxkeyboard/
+  - src: ./*.py
+    dst: /usr/lib/python3/dist-packages/pyxkeyboard/
+  - src: ./pyxkeyboard.sh
+    dst: /usr/lib/python3/dist-packages/pyxkeyboard/pyxkeyboard.sh
+    file_info:
+      mode: 0755
+  - src: ./xkb-switch
+    dst: /usr/lib/python3/dist-packages/pyxkeyboard/xkb-switch
+    file_info:
+      mode: 0755
+  - src: ./ver.txt
+    dst: /usr/lib/python3/dist-packages/pyxkeyboard/ver.txt
+  - src: ./README.md
+    dst: /usr/lib/python3/dist-packages/pyxkeyboard/README.md
+  - src: ./CHANGELOG.md
+    dst: /usr/lib/python3/dist-packages/pyxkeyboard/CHANGELOG.md
+  - src: ./GPL3_LICENSE.txt
+    dst: /usr/lib/python3/dist-packages/pyxkeyboard/GPL3_LICENSE.txt
+  - src: ./requirements.txt
+    dst: /usr/lib/python3/dist-packages/pyxkeyboard/requirements.txt
+  - src: ./user_guide.html
+    dst: /usr/lib/python3/dist-packages/pyxkeyboard/user_guide.html
+  - src: ./user_guide_ara.html
+    dst: /usr/lib/python3/dist-packages/pyxkeyboard/user_guide_ara.html
+  - src: ./pyxkeyboard.desktop
+    dst: /usr/lib/python3/dist-packages/pyxkeyboard/pyxkeyboard.desktop
+  - src: ./virtual_keyboard.desktop
+    dst: /usr/lib/python3/dist-packages/pyxkeyboard/virtual_keyboard.desktop
+  - src: ./icons/*.png
+    dst: /usr/lib/python3/dist-packages/pyxkeyboard/icons/
+  - src: ./layouts/*.json
+    dst: /usr/lib/python3/dist-packages/pyxkeyboard/layouts/
+  - src: ./scripts/*.sh
+    dst: /usr/lib/python3/dist-packages/pyxkeyboard/scripts/
+    file_info:
+      mode: 0755

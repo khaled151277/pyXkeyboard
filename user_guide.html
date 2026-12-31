@@ -110,7 +110,7 @@
 </head>
 <body>
 
-    <h1>Python XKeyboard - User Guide (v1.1.3)</h1>
+    <h1>Python XKeyboard - User Guide (v1.1.4)</h1>
 
     <p>Welcome to Python XKeyboard! This is a simple, customizable on-screen virtual keyboard for Linux systems (primarily X11/Xorg). It helps you type, switch between keyboard layouts (e.g., English, Arabic) easily, and simulate key presses, with several customization options.</p>
 
@@ -131,13 +131,13 @@
         <li><strong>Key Auto-Repeat:</strong> Enable/disable key repeat on long press (includes arrow keys, backspace, delete, space, tab, enter, letters, numbers, symbols) and configure initial delay and repeat interval.</li>
         <li><strong>Customizable Appearance:</strong>
             <ul>
-                <li>Adjust font family and size (Default: Noto Naskh Arabic 10pt).</li>
-                <li>Set button text color (applied even when using system colors, except for Donate button).</li>
-                <li>Optionally use **system theme colors** for window and button backgrounds (Default: On). If enabled, custom background color and button style settings are ignored.</li>
+                <li>Adjust font family and size (Default: Noto Naskh Arabic 14pt).</li>
+                <li>Set button text color (Default: Dark Blue <code>#00008b</code>; applied even when using system colors, except for Donate button).</li>
+                <li>Optionally use **system theme colors** for window and button backgrounds (Default: Off). If enabled, custom background color and button style settings are ignored.</li>
                 <li>If *not* using system colors:
                     <ul>
-                        <li>Set custom window background color.</li>
-                        <li>Set custom button background color (mainly affects "Flat" style).</li>
+                        <li>Set custom window background color (Default: <code>#353636</code>).</li>
+                        <li>Set custom button background color (Default: White <code>#ffffff</code>).</li>
                         <li>Choose button style (Default, Flat, Gradient).</li>
                     </ul>
                 </li>
@@ -153,6 +153,7 @@
                 <li>**Show on all workspaces (Sticky):** _[Option available but Not Currently Functional]_</li>
             </ul>
         </li>
+        <li><strong>Login Screen Support (SDDM &amp; LightDM):</strong> Supports running on X11 login screens via <code>--greeter</code> mode (keeps the keyboard above the greeter without a window manager and uses high-contrast default colors). Helper scripts are provided for SDDM (<code>scripts/sddm_osk.sh</code>) and LightDM (<code>scripts/lightdm_osk.sh</code>).</li>
     </ul>
 
     <h2>How to Use</h2>
@@ -215,7 +216,7 @@
     <!-- About Section -->
     <div class="about-section">
         <h2>About Python XKeyboard</h2>
-        <p>Version: 1.1.3</p>
+        <p>Version: 1.1.4</p>
         <p>Developed by: Khaled Abdelhamid<br>
         Contact: <a href="mailto:khaled1512@gmail.com">khaled1512@gmail.com</a></p>
         <p><strong>License:</strong> GPLv3</p>
@@ -226,7 +227,7 @@
     </div>
     <!-- End About Section -->
 
-    <p style="text-align:center; margin-top: 30px; font-size: 0.9em; color: var(--subtle-text);">
+    <p style="text-align:center; margin-top: 30px; font-size: 0.9em; color: #ffffff;">
         Enjoy using Python XKeyboard!
     </p>
 

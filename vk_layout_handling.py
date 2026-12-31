@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # file: vk_layout_handling.py
-# PyXKeyboard v1.1.3 - Layout Management for VirtualKeyboard
+# PyXKeyboard v1.1.4 - Layout Management for VirtualKeyboard
 # Developed by Khaled Abdelhamid (khaled1512@gmail.com) - Licensed under GPLv3.
 
 import os

@@ -1,4 +1,4 @@
-# pyxkeyboard v1.1.3
+# pyxkeyboard v1.1.4
 
 A simple, customizable OSK on-screen virtual keyboard for Linux systems (primarily X11/Xorg), featuring layout switching, key simulation via XTEST, and optional auto-show functionality using AT-SPI.
 
@@ -18,12 +18,12 @@ A simple, customizable OSK on-screen virtual keyboard for Linux systems (primari
 *   **System Tray Integration:** Minimize to tray, select layout, show keyboard, and quit from the tray menu (uses a keyboard icon).
 *   **Key Auto-Repeat:** Enable/disable key repeat on long press (includes arrow keys, backspace, delete, space, tab, enter, letters, numbers, symbols) and configure initial delay and repeat interval.
 *   **Customizable Appearance:**
-    *   Adjust font family and size (Default: Noto Naskh Arabic 10pt).
-    *   Set button text color.
-    *   Optionally use **system theme colors** for window and button backgrounds (Default: On). If enabled, custom background color and button style settings are ignored, but the set text color is still used.
+    *   Adjust font family and size (Default: Noto Naskh Arabic 14pt).
+    *   Set button text color (Default: Dark Blue `#00008b`).
+    *   Optionally use **system theme colors** for window and button backgrounds (Default: Off). If enabled, custom background color and button style settings are ignored, but the set text color is still used.
     *   If *not* using system colors:
-        *   Set custom window background color.
-        *   Set custom button background color (mainly affects "Flat" style).
+        *   Set custom window background color (Default: `#353636`).
+        *   Set custom button background color (Default: White `#ffffff`).
         *   Choose button style (Default, Flat, Gradient).
     *   Set window background **opacity** (works for both framed and frameless windows, compositor support required, Default: 0.9).
 *   **Configurable Behavior:**
@@ -32,6 +32,9 @@ A simple, customizable OSK on-screen virtual keyboard for Linux systems (primari
     *   Optional middle-click on background to hide to tray.
     *   **Auto-show when editing text:** Automatically shows the keyboard when focus enters an editable text field (requires AT-SPI accessibility services).
     *   **Show on all workspaces (Sticky):** _[Option available but Not Currently Functional]_
+*   **Login Screen Support (SDDM & LightDM):** Supports running on X11 display manager login screens via `--greeter` mode (keeps the keyboard raised above the greeter without a window manager and uses safe default colors). Helper scripts are included for both SDDM (`scripts/sddm_osk.sh`) and LightDM (`scripts/lightdm_osk.sh`):
+    *   **SDDM:** `sudo ./scripts/sddm_osk.sh enable` (configures `/usr/share/sddm/scripts/Xsetup` and `Xstop`).
+    *   **LightDM:** `sudo ./scripts/lightdm_osk.sh enable` (creates `/etc/lightdm/lightdm.conf.d/90-pyxkeyboard.conf` using `greeter-setup-script` / `session-setup-script`).
 
 ![Settings Screenshot](placeholder2.png)
 *(Suggestion: Replace placeholder2.png with a screenshot of the settings window)*
@@ -135,7 +138,7 @@ python3 -m pyxkeyboard.main
 
 ## About
 
-*   **Version:** 1.1.3
+*   **Version:** 1.1.4
 *   **Developer:** Khaled Abdelhamid
 *   **Contact:** khaled1512@gmail.com
 *   **License:** GPL-3.0

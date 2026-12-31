@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # file:settings_manager.py
-# PyXKeyboard v1.1.3 - A simple, customizable on-screen virtual keyboard.
+# PyXKeyboard v1.1.4 - A simple, customizable on-screen virtual keyboard.
 # Features include X11 key simulation (XTEST), system layout switching (XKB),
 # visual layout updates, configurable appearance (fonts, colors, opacity, styles),
 # auto-repeat, system tray integration, and optional AT-SPI based auto-show.
@@ -29,12 +29,12 @@ DEFAULT_SETTINGS = {
         "height": 140
     },
     "font_family": "Noto Naskh Arabic", # Changed font
-    "font_size": 10,                   # Changed font size
-    "use_system_colors": True,         # Changed default to True
+    "font_size": 14,                   # Changed font size
+    "use_system_colors": False,        # Use custom colors by default for consistent visibility
     "window_background_color": "#353636", # Default custom window bg
-    "button_background_color": "#000000", # Default custom button bg (flat)
+    "button_background_color": "#ffffff", # Default custom button bg (white)
     "window_opacity": 0.9,             # Changed default opacity
-    "text_color": "#ffffff",            # Default custom text color
+    "text_color": "#00008b",           # Default custom text color (dark blue)
     "auto_hide_on_middle_click": True,
     "auto_show_on_edit": False,
     "button_style": "default",

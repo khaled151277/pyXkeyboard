@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # file: vk_auto_repeat.py
-# PyXKeyboard v1.1.3 - Key Auto-Repeat Logic for VirtualKeyboard
+# PyXKeyboard v1.1.4 - Key Auto-Repeat Logic for VirtualKeyboard
 # Developed by Khaled Abdelhamid (khaled1512@gmail.com) - Licensed under GPLv3.
 
 try:

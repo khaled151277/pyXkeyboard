@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # file:virtual_keyboard_gui.py
-# PyXKeyboard v1.1.3 - A simple, customizable on-screen virtual keyboard.
+# PyXKeyboard v1.1.4 - A simple, customizable on-screen virtual keyboard.
 # Developed by Khaled Abdelhamid (khaled1512@gmail.com) - Licensed under GPLv3.
 # Main VirtualKeyboard class integrating UI, layout, simulation, dialogs, and tray.
 
@@ -70,13 +70,19 @@ except Exception as e:
 
 
 class VirtualKeyboard(QMainWindow):
-    def __init__(self):
+    def __init__(self, greeter_mode: bool = False):
         super().__init__()
+        self.greeter_mode = greeter_mode
         self.setWindowTitle("Python XKeyboard")
-        self.settings = load_settings()
+        self.settings = copy.deepcopy(DEFAULT_SETTINGS) if self.greeter_mode else load_settings()
 
-        self.is_frameless = self.settings.get("frameless_window", DEFAULT_SETTINGS.get("frameless_window", False))
-        self.always_on_top = self.settings.get("always_on_top", DEFAULT_SETTINGS.get("always_on_top", True))
+        if self.greeter_mode:
+            self.is_frameless = True
+            self.always_on_top = True
+            self.settings["auto_show_on_edit"] = False
+        else:
+            self.is_frameless = self.settings.get("frameless_window", DEFAULT_SETTINGS.get("frameless_window", False))
+            self.always_on_top = self.settings.get("always_on_top", DEFAULT_SETTINGS.get("always_on_top", True))
         self.use_system_colors = self.settings.get("use_system_colors", DEFAULT_SETTINGS.get("use_system_colors", False))
 
         self.app_font = QFont()
@@ -88,6 +94,8 @@ class VirtualKeyboard(QMainWindow):
 
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground) 
         base_flags = Qt.WindowType.Window | Qt.WindowType.WindowDoesNotAcceptFocus
+        if self.greeter_mode:
+            base_flags |= Qt.WindowType.X11BypassWindowManagerHint
         if self.always_on_top: base_flags |= Qt.WindowType.WindowStaysOnTopHint
         if self.is_frameless: base_flags |= Qt.WindowType.FramelessWindowHint
         else: base_flags |= (Qt.WindowType.WindowMinimizeButtonHint | Qt.WindowType.WindowCloseButtonHint | Qt.WindowType.CustomizeWindowHint)
@@ -115,6 +123,9 @@ class VirtualKeyboard(QMainWindow):
         self.monitor_was_running_for_context_menu = False 
 
         self.layout_check_timer: Optional[QTimer] = None 
+        self.caps_lock_timer = QTimer(self)
+        self.caps_lock_timer.timeout.connect(self.sync_caps_lock_state)
+        self.caps_lock_timer.start(150)
 
         self.loaded_layouts: Dict[str, Dict[str, Union[list, tuple]]] = {} 
         self.layouts_dir = os.path.join(os.path.dirname(__file__), 'layouts')
@@ -134,18 +145,41 @@ class VirtualKeyboard(QMainWindow):
         self.grid_layout = QGridLayout(self.central_widget)
         self.grid_layout.setSpacing(3); self.grid_layout.setContentsMargins(5, 5, 5, 5)
 
-        self.init_focus_monitor() 
+        self.greeter_raise_timer: Optional[QTimer] = None
+        if self.greeter_mode:
+            self.greeter_raise_timer = QTimer(self)
+            self.greeter_raise_timer.timeout.connect(self.raise_)
+            self.greeter_raise_timer.start(1000)
+        else:
+            self.init_focus_monitor()
         apply_global_styles_and_font(self) 
         init_ui_elements(self) 
 
         if self.icon: self.setWindowIcon(self.icon)
-        init_or_update_tray_icon(self) 
-        apply_initial_geometry(self) 
+        if not self.greeter_mode:
+            init_or_update_tray_icon(self)
+        if self.greeter_mode:
+            screen = QApplication.primaryScreen()
+            if screen:
+                sg = screen.geometry()
+                w = min(920, max(600, sg.width() - 40))
+                h = 240
+                x = sg.x() + (sg.width() - w) // 2
+                y = sg.y() + sg.height() - h - 20
+                self.setGeometry(x, y, w, h)
+            else:
+                apply_initial_geometry(self)
+        else:
+            apply_initial_geometry(self) 
 
         initial_lang_from_xkb = self.xkb_manager.get_current_layout_name() if self.xkb_manager else None
         final_initial_lang = self._resolve_visual_layout_code(initial_lang_from_xkb) if initial_lang_from_xkb else 'us'
         if not final_initial_lang:
             final_initial_lang = 'us' if 'us' in self.loaded_layouts else (next(iter(self.loaded_layouts)) if self.loaded_layouts else 'us')
+
+        initial_caps = xlib_int.get_caps_lock_state()
+        if initial_caps is not None:
+            self.caps_lock_pressed = initial_caps
 
         self.sync_vk_lang_with_system_slot(final_initial_lang)
         self.update_key_labels() 
@@ -451,6 +485,14 @@ class VirtualKeyboard(QMainWindow):
         self._update_tray_status_display()
 
     @pyqtSlot()
+    def sync_caps_lock_state(self):
+        """Syncs virtual keyboard Caps Lock state with the physical/system X11 Caps Lock state."""
+        caps_state = xlib_int.get_caps_lock_state()
+        if caps_state is not None and caps_state != self.caps_lock_pressed:
+            self.caps_lock_pressed = caps_state
+            self.update_key_labels()
+
+    @pyqtSlot()
     def check_system_layout_timer_slot(self):
         if not self.xkb_manager:
             return
@@ -650,6 +692,10 @@ class VirtualKeyboard(QMainWindow):
         elif self.layout_check_timer and self.layout_check_timer.isActive():
             self.layout_check_timer.stop()
         
+        if hasattr(self, 'greeter_raise_timer') and self.greeter_raise_timer and self.greeter_raise_timer.isActive():
+            self.greeter_raise_timer.stop()
+        if hasattr(self, 'caps_lock_timer') and self.caps_lock_timer.isActive():
+            self.caps_lock_timer.stop()
         if hasattr(self, 'initial_delay_timer'): self.initial_delay_timer.stop()
         if hasattr(self, 'auto_repeat_timer'): self.auto_repeat_timer.stop()
 
@@ -659,20 +705,21 @@ class VirtualKeyboard(QMainWindow):
             except Exception as e:
                 print(f"Error stopping AT-SPI focus monitor during quit: {e}")
 
-        if self.settings.get("remember_geometry", DEFAULT_SETTINGS.get("remember_geometry", True)):
-            try:
-                if not self.isMinimized(): 
-                    self.settings["window_geometry"] = {
-                        "x": self.geometry().x(), "y": self.geometry().y(),
-                        "width": self.geometry().width(), "height": self.geometry().height()
-                    }
-            except Exception as e:
+        if not self.greeter_mode:
+            if self.settings.get("remember_geometry", DEFAULT_SETTINGS.get("remember_geometry", True)):
+                try:
+                    if not self.isMinimized(): 
+                        self.settings["window_geometry"] = {
+                            "x": self.geometry().x(), "y": self.geometry().y(),
+                            "width": self.geometry().width(), "height": self.geometry().height()
+                        }
+                except Exception as e:
+                    self.settings["window_geometry"] = None 
+                    print(f"ERROR getting window geometry on quit: {e}")
+            else:
                 self.settings["window_geometry"] = None 
-                print(f"ERROR getting window geometry on quit: {e}")
-        else:
-            self.settings["window_geometry"] = None 
 
-        save_settings(self.settings) 
+            save_settings(self.settings) 
         
         if self.tray_icon:
             self.tray_icon.hide() 
